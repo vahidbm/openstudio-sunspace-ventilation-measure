@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+<measure>
+  <schema_version>3.1</schema_version>
+  <name>add_sunspace_cross_mixing_and_ventilation</name>
+  <uid>cb78480c-d6cd-4e1d-ab7a-395107b047bb</uid>
+  <version_id>1fd6c99d-4a59-457a-998e-650fbb02cf94</version_id>
+  <version_modified>2026-11-28T07:34:54Z</version_modified>
+  <xml_checksum>A5878ED7</xml_checksum>
+  <class_name>AddSunspaceCrossMixingAndVentilation</class_name>
+  <display_name>Add Sunspace Cross Mixing and Ventilation</display_name>
+  <description>Adds ZoneCrossMixing between an existing sunspace and back space, and ZoneVentilation:DesignFlowRate for the sunspace.</description>
+  <modeler_description>Finds existing zones and schedules by name, converts cfm to m3/s, and adds the two objects to the EnergyPlus workspace.</modeler_description>
+  <arguments>
+    <argument>
+      <name>sunspace_zone_name</name>
+      <display_name>Sunspace Zone Name</display_name>
+      <type>String</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>Sunspace 1</default_value>
+    </argument>
+    <argument>
+      <name>backspace_zone_name</name>
+      <display_name>Back Space Zone Name</display_name>
+      <type>String</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>Room 1</default_value>
+    </argument>
+    <argument>
+      <name>xmix_schedule_name</name>
+      <display_name>Cross-Mixing Schedule Name</display_name>
+      <type>String</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>room with sunspace</default_value>
+    </argument>
+    <argument>
+      <name>xmix_design_flow_cfm</name>
+      <display_name>Cross-Mixing Design Flow (cfm)</display_name>
+      <type>Double</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>318</default_value>
+    </argument>
+    <argument>
+      <name>xmix_delta_temp</name>
+      <display_name>Cross-Mixing Delta Temperature (C)</display_name>
+      <description>Activation threshold, not a proportional band. Full flow when (T_source - T_receiver) &gt;= this value; zero below it.</description>
+      <type>Double</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>0.5</default_value>
+    </argument>
+    <argument>
+      <name>vent_schedule_name</name>
+      <display_name>Ventilation Schedule Name</display_name>
+      <type>String</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>sunspace ventilation</default_value>
+    </argument>
+    <argument>
+      <name>vent_design_flow_cfm</name>
+      <display_name>Ventilation Design Flow (cfm)</display_name>
+      <type>Double</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>212</default_value>
+    </argument>
+    <argument>
+      <name>vent_delta_temp</name>
+      <display_name>Ventilation Delta Temperature (C)</display_name>
+      <type>Double</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>2</default_value>
+    </argument>
+    <argument>
+      <name>vent_min_indoor_temp</name>
+      <display_name>Minimum Indoor Temperature (C)</display_name>
+      <type>Double</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>30</default_value>
+    </argument>
+    <argument>
+      <name>vent_max_indoor_temp</name>
+      <display_name>Maximum Indoor Temperature (C)</display_name>
+      <type>Double</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>100</default_value>
+    </argument>
+    <argument>
+      <name>vent_max_outdoor_temp</name>
+      <display_name>Maximum Outdoor Temperature (C)</display_name>
+      <type>Double</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>32</default_value>
+    </argument>
+  </arguments>
+  <outputs />
+  <provenances />
+  <tags>
+    <tag>HVAC.Distribution</tag>
+  </tags>
+  <attributes>
+    <attribute>
+      <name>Measure Type</name>
+      <value>EnergyPlusMeasure</value>
+      <datatype>string</datatype>
+    </attribute>
+    <attribute>
+      <name>Measure Language</name>
+      <value>Ruby</value>
+      <datatype>string</datatype>
+    </attribute>
+    <attribute>
+      <name>Intended Software Tool</name>
+      <value>OpenStudio Application</value>
+      <datatype>string</datatype>
+    </attribute>
+    <attribute>
+      <name>Intended Software Tool</name>
+      <value>Parametric Analysis Tool</value>
+      <datatype>string</datatype>
+    </attribute>
+  </attributes>
+  <files>
+    <file>
+      <filename>LICENSE.md</filename>
+      <filetype>md</filetype>
+      <usage_type>license</usage_type>
+      <checksum>CD7F5672</checksum>
+    </file>
+    <file>
+      <filename>README.md</filename>
+      <filetype>md</filetype>
+      <usage_type>readme</usage_type>
+      <checksum>23CCD9EC</checksum>
+    </file>
+    <file>
+      <filename>README.md.erb</filename>
+      <filetype>erb</filetype>
+      <usage_type>readmeerb</usage_type>
+      <checksum>F1C26127</checksum>
+    </file>
+    <file>
+      <filename>.gitkeep</filename>
+      <filetype>gitkeep</filetype>
+      <usage_type>doc</usage_type>
+      <checksum>00000000</checksum>
+    </file>
+    <file>
+      <version>
+        <software_program>OpenStudio</software_program>
+        <identifier>3.11.0</identifier>
+        <min_compatible>3.11.0</min_compatible>
+      </version>
+      <filename>measure.rb</filename>
+      <filetype>rb</filetype>
+      <usage_type>script</usage_type>
+      <checksum>7D88C04A</checksum>
+    </file>
+    <file>
+      <filename>sunspace_test.rb</filename>
+      <filetype>rb</filetype>
+      <usage_type>test</usage_type>
+      <checksum>116AF80B</checksum>
+    </file>
+  </files>
+</measure>
